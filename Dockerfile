@@ -65,7 +65,7 @@ FROM alpine@sha256:2e0b81d60597f449baa56dc25d355367869d2dca4cd57e866f1e2b52af3eb
 
 # The time zone data, paho-mqtt (the optional Home Assistant link; BSD-3-Clause of its two licences),
 # the users and the folders. Both wheels only with their sha256.
-FROM --platform=$BUILDPLATFORM python:3.13-slim@sha256:d98cc29d3266e535dd9da1099688d9cb3ca4753813571e071763d17725460962 AS site
+FROM --platform=$BUILDPLATFORM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS site
 SHELL ["/bin/bash", "-eo", "pipefail", "-c"]
 RUN pip download --no-deps --no-cache-dir --dest /tzwheel "tzdata==2026.5" \
  && echo "b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac  /tzwheel/tzdata-2026.5-py2.py3-none-any.whl" | sha256sum -c - \
